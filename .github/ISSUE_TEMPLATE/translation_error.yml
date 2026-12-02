@@ -1,0 +1,78 @@
+name: Translation mistake
+description: Report a wrong, missing or broken text in one of the translations.
+title: "[Game] [Language] short description"
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! Please add a screenshot or photo of the screen. It is the fastest way to find the exact text.
+        Danke! Bitte immer einen Screenshot oder ein Foto vom Bildschirm anhängen.
+  - type: dropdown
+    id: spiel
+    attributes:
+      label: Game
+      options:
+        - "Bikkuriman 2000: Viva! Pocket Festival!"
+        - Cool Cool Jam
+        - "Densetsu no Ogre Battle Gaiden: Zenobia no Ouji"
+        - Densha de Go! 2 on NeoGeo Pocket
+        - Dokodemo Mahjong
+        - Ganbare Neo Poke-kun
+        - Infinity Cure
+        - Kikou Seiki Unitron (Biomotor Unitron 2)
+        - "The King of Fighters: Battle de Paradise"
+        - Koi Koi Mahjong
+        - Melon-chan no Seichou Nikki
+        - "Memories Off: Pure"
+        - Mizuki Shigeru no Youkai Shashinkan
+        - Neo Derby Champ Daiyosou
+        - Nige-ron-pa
+        - Party Mail
+        - Pocket Love if
+        - "Rockman: Battle & Fighters"
+        - Shougi no Tatsujin Color (Master of Syougi)
+        - "SNK vs. Capcom: Card Fighters 2 Expand Edition"
+    validations:
+      required: true
+  - type: dropdown
+    id: sprache
+    attributes:
+      label: Language
+      options:
+        - English
+        - Deutsch
+        - Français
+    validations:
+      required: true
+  - type: textarea
+    id: bild
+    attributes:
+      label: Screenshot or photo
+      description: Drag the picture into this box.
+    validations:
+      required: true
+  - type: textarea
+    id: fehler
+    attributes:
+      label: What is wrong?
+      description: Wrong meaning, typo, cut off text, Japanese text left, wrong name ...
+    validations:
+      required: true
+  - type: textarea
+    id: vorschlag
+    attributes:
+      label: Suggested text (optional)
+  - type: input
+    id: ort
+    attributes:
+      label: Where in the game? (optional)
+      description: Menu, chapter, character, what you did just before.
+  - type: dropdown
+    id: geraet
+    attributes:
+      label: Played on
+      options:
+        - Emulator
+        - Real Neo Geo Pocket Color
+        - Other

@@ -1,0 +1,4 @@
+NGPC-Patcher.exe
+daten/patches.bin
+__pycache__/
+*.tmp
