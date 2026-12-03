@@ -4,7 +4,7 @@
 
 A small Windows tool that turns your own Japanese Neo Geo Pocket Color ROM into an **English, German or French** fan translation.
 
-**Download:** [NGPC-Patcher.exe](https://github.com/Napomex/ngpc-translation-patcher/releases/latest/download/NGPC-Patcher.exe)
+**Download:** [NGPC-Patcher.exe](https://160x152.com/patcher/download)
 
 ## How to use
 
