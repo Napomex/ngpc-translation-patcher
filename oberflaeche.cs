@@ -407,6 +407,7 @@ namespace NgpcPatcher
 
             status.SetBounds(x, Stil.P(444), w, Stil.P(42));
             status.AutoEllipsis = true;
+            status.UseMnemonic = false;   // sonst verschwindet & aus Dateinamen
             status.TextAlign = ContentAlignment.MiddleLeft;
             Controls.Add(status);
 
