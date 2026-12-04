@@ -43,6 +43,10 @@ Windows SmartScreen may warn you because the EXE is not signed. Click **More inf
 | Shougi no Tatsujin Color (Master of Syougi) | 1F2872ED |
 | SNK vs. Capcom: Card Fighters 2 Expand Edition | CCBCFDA7 |
 
+## Translation notes
+
+Wordplay, names, dialect and other passages that are hard to carry over from Japanese are explained for every game in [notes](notes/README.md), with the English, German and French solutions.
+
 ## Found a mistake? Please report it
 
 These translations were made with the help of AI and checked in emulators. Mistakes are still possible, and every report makes them better.
