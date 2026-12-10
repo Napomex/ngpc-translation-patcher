@@ -67,6 +67,10 @@ A few of these games already had fan translations, in English only and some of t
 
 The EXE embeds the BPS patches of all games. `bauen.py` collects them from the local translation workspace and compiles `patcher.cs` and `oberflaeche.cs` with the C# compiler of .NET Framework 4. `icon_bauen.py` draws the icon, and `pruefen.py` tests the finished EXE against all games through its hidden command line mode (`--cli ROM EN|DE|FR behalten|leeren TARGET`). The build scripts expect that workspace and the original ROMs, which are not part of this repository.
 
+## License
+
+[CC BY-NC-SA 4.0](LICENSE): you may share and improve this project, but not sell it or use it commercially. Modified versions must use the same license and keep the credit line **"NGPC Translation Patcher by Napomex (https://160x152.com)"**, and say what was changed. The license covers the code, patches, notes and artwork of this project, not the original games.
+
 ## Credits
 
 Fan translation by Napomex and Claude. [160x152.com](http://160x152.com)
