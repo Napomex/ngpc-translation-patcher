@@ -337,11 +337,11 @@ namespace NgpcPatcher
 
     class Fenster : Form
     {
-        static readonly string[] Codes = { "EN", "DE", "FR" };
+        static readonly string[] Codes = { "EN", "DE", "FR", "ES" };
         const string HinweisLeer = "Available when the ROM contains save data.";
 
         readonly Ablage feld = new Ablage();
-        readonly Segmente sprache = new Segmente(new[] { "English", "Deutsch", "Français" });
+        readonly Segmente sprache = new Segmente(new[] { "English", "Deutsch", "Français", "Español" });
         readonly SchalterZeile spielstand = new SchalterZeile();
         readonly Hauptknopf los = new Hauptknopf();
         readonly Label status = new Label();
@@ -372,7 +372,7 @@ namespace NgpcPatcher
             using (Stream s = a.GetManifestResourceStream("logo.png")) if (s != null) logo = new Bitmap(s);
 
             int x = Stil.P(24), w = Stil.P(412);
-            Kopf kopf = new Kopf(logo, Katalog.Spiele.Count + " Japanese games in English, German and French");
+            Kopf kopf = new Kopf(logo, Katalog.Spiele.Count + " Japanese games in English, German, French and Spanish");
             kopf.SetBounds(x, Stil.P(20), w, Stil.P(48));
             Controls.Add(kopf);
 
@@ -390,7 +390,7 @@ namespace NgpcPatcher
 
             sprache.SetBounds(x, Stil.P(255), w, Stil.P(44));
             string k = Programm.SystemSprache;
-            sprache.Index = k == "de" ? 1 : k == "fr" ? 2 : 0;
+            sprache.Index = k == "de" ? 1 : k == "fr" ? 2 : k == "es" ? 3 : 0;
             Controls.Add(sprache);
 
             spielstand.SetBounds(x, Stil.P(311), w, Stil.P(66));

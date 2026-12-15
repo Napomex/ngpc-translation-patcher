@@ -33,6 +33,7 @@ body:
         - "Rockman: Battle & Fighters"
         - Shougi no Tatsujin Color (Master of Syougi)
         - "SNK vs. Capcom: Card Fighters 2 Expand Edition"
+        - "Soreike!! Hanafuda Doujou"
     validations:
       required: true
   - type: dropdown
@@ -43,6 +44,7 @@ body:
         - English
         - Deutsch
         - Français
+        - Español
     validations:
       required: true
   - type: textarea

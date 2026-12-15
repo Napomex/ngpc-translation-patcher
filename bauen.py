@@ -44,7 +44,16 @@ SPEICHER = {
     0xA9063D9E: [(0xF8000, 0x1F8000, 0x4000)],    # Nige-ron-pa (umgezogen)
     0x4760564A: [(0x1C0000, 0x1C0000, 0x10000),   # Neo Derby Champ: Puffer
                  (0x1E0000, 0x1E0000, 0x10000)],  # Neo Derby Champ: Spielstand
+    0x05FA3EB0: [],                               # Hanafuda Doujou (Spielstände nur im RAM, log.md)
 }
+
+# Reihenfolge im Patcher; EN/DE/FR Pflicht, ES wo vorhanden.
+SPRACHEN = ('en', 'de', 'fr', 'es')
+
+
+def sprachen(o, dateien):
+    assert {'en', 'de', 'fr'} <= set(dateien) <= set(SPRACHEN), '%s: Sprachen %s' % (o.name, sorted(dateien))
+    return [sp for sp in SPRACHEN if sp in dateien]
 
 
 def text(s):
@@ -66,13 +75,16 @@ def main():
         s = NI.sauber(d)
         if s != d:
             roms.setdefault(zlib.crc32(s), s)
+    for f in UE.glob('*/arbeit/original.ngc'):          # No-Intro-Kopien, die nicht in X:\NGPC\Spiele liegen
+        d = f.read_bytes()
+        roms.setdefault(zlib.crc32(d), d)
 
     kopf, blob, n = bytearray(), bytearray(), 0
     for o in sorted(p for p in UE.iterdir() if (p / 'patches').is_dir()):
         dateien = {b.stem.rsplit('_', 1)[1]: b for b in (o / 'patches').glob('*_??.bps')}
         if not dateien:
             continue
-        assert set(dateien) == {'en', 'de', 'fr'}, '%s: nicht alle drei Sprachen' % o.name
+        liste = sprachen(o, dateien)
         q = int.from_bytes(dateien['en'].read_bytes()[-12:-8], 'little')
         assert q in SPEICHER, '%s: kein Eintrag in SPEICHER (%08X)' % (o.name, q)
         assert q in roms, '%s: Original fehlt (%08X)' % (o.name, q)
@@ -83,8 +95,8 @@ def main():
         kopf += text(name) + struct.pack('<IiB', q, len(src), len(bereiche))
         for a, z, m in bereiche:
             kopf += struct.pack('<iii', a, z, m)
-        kopf += bytes((3,))
-        for sp in ('en', 'de', 'fr'):
+        kopf += bytes((len(liste),))
+        for sp in liste:
             p = dateien[sp].read_bytes()
             ziel = UP.bps_anwenden(src, p)
             for _, z, m in bereiche:

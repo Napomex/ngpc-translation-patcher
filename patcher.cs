@@ -282,7 +282,7 @@ namespace NgpcPatcher
         [DllImport("user32.dll")]
         static extern bool SetProcessDPIAware();
 
-        // Kommandozeile für die automatische Prüfung: --cli ROM EN|DE|FR behalten|leeren ZIEL
+        // Kommandozeile für die automatische Prüfung: --cli ROM EN|DE|FR|ES behalten|leeren ZIEL
         static int Kommandozeile(string[] a)
         {
             try

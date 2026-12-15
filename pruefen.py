@@ -51,6 +51,9 @@ def main():
         if s != d:
             roms.setdefault(zlib.crc32(s), s)
             echt[zlib.crc32(s)] = d
+    for f in B.UE.glob('*/arbeit/original.ngc'):
+        d = f.read_bytes()
+        roms.setdefault(zlib.crc32(d), d)
     zufall = random.Random(1)
     faelle = spiele = 0
     try:
@@ -67,13 +70,13 @@ def main():
             for a, _, m in bereiche:
                 mit[a:a + m] = zufall.randbytes(m)
             (t / 'mit.ngc').write_bytes(mit)
-            for sp in ('en', 'de', 'fr'):
+            for sp in B.sprachen(o, dateien):
                 soll = UP.bps_anwenden(src, dateien[sp].read_bytes())
                 aus = t / 'aus.ngc'
                 c, m = lauf(sauber, sp.upper(), 'behalten', aus)
                 pruef(c == 0 and 'spielstand=False' in m and aus.read_bytes() == soll, '%s %s sauber: %s' % (o.name, sp, m))
                 c, m = lauf(t / 'mit.ngc', sp.upper(), 'leeren', aus)
-                pruef(c == 0 and 'spielstand=True' in m and aus.read_bytes() == soll, '%s %s leeren: %s' % (o.name, sp, m))
+                pruef(c == 0 and ('spielstand=%s' % bool(bereiche)) in m and aus.read_bytes() == soll, '%s %s leeren: %s' % (o.name, sp, m))
                 erwartet = bytearray(soll)
                 for a, z, n in bereiche:
                     erwartet[z:z + n] = mit[a:a + n]
@@ -83,7 +86,7 @@ def main():
             with zipfile.ZipFile(t / 'rom.zip', 'w', zipfile.ZIP_DEFLATED) as z:
                 z.writestr('spiel.ngc', bytes(mit))
             c, m = lauf(t / 'rom.zip', 'DE', 'behalten', t / 'aus.ngc')
-            pruef(c == 0 and 'spielstand=True' in m, '%s ZIP: %s' % (o.name, m))
+            pruef(c == 0 and ('spielstand=%s' % bool(bereiche)) in m, '%s ZIP: %s' % (o.name, m))
             faelle += 1
             if q in echt:
                 (t / 'echt.ngc').write_bytes(echt[q])

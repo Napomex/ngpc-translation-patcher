@@ -2,7 +2,7 @@
 
 ![NGPC Translation Patcher](daten/logo.png)
 
-A small Windows tool that turns your own Japanese Neo Geo Pocket Color ROM into an **English, German or French** fan translation.
+A small Windows tool that turns your own Japanese Neo Geo Pocket Color ROM into an **English, German, French or Spanish** fan translation.
 
 **Download:** [NGPC-Patcher.exe](https://160x152.com/patcher/download)
 
@@ -10,7 +10,7 @@ A small Windows tool that turns your own Japanese Neo Geo Pocket Color ROM into 
 
 1. Start `NGPC-Patcher.exe`. It needs .NET Framework 4, which is already part of Windows 10 and 11.
 2. Drop your ROM (`.ngc`, `.ngp`, `.npc` or `.zip`) into the window, or click to browse.
-3. Pick English, Deutsch or Français.
+3. Pick English, Deutsch, Français or Español. Spanish is available for every game except Mizuki Shigeru no Youkai Shashinkan (coming later).
 4. Choose whether to keep the save data stored in the ROM file.
 5. Click **Create translated ROM**. Your original file is never changed.
 
@@ -42,10 +42,11 @@ Windows SmartScreen may warn you because the EXE is not signed. Click **More inf
 | Rockman: Battle & Fighters (Mega Man) | 3C010642 |
 | Shougi no Tatsujin Color (Master of Syougi) | 1F2872ED |
 | SNK vs. Capcom: Card Fighters 2 Expand Edition | CCBCFDA7 |
+| Soreike!! Hanafuda Doujou | 05FA3EB0 |
 
 ## Translation notes
 
-Wordplay, names, dialect and other passages that are hard to carry over from Japanese are explained for every game in [notes](notes/README.md), with the English, German and French solutions.
+Wordplay, names, dialect and other passages that are hard to carry over from Japanese are explained for every game in [notes](notes/README.md), with the English, German and French solutions. The Spanish solutions are not in these notes yet.
 
 ## Found a mistake? Please report it
 
@@ -55,7 +56,7 @@ These translations were made with the help of AI and checked in emulators. Mista
 
 ## Why some games were translated again
 
-A few of these games already had fan translations, in English only and some of them unfinished. Thanks to everyone who worked on them! They were translated again so that all games are in one place, in three languages, with the same quality checks, and can be improved and maintained together.
+A few of these games already had fan translations, in English only and some of them unfinished. Thanks to everyone who worked on them! They were translated again so that all games are in one place, in four languages, with the same quality checks, and can be improved and maintained together.
 
 ## Known limitations
 

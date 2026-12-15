@@ -1,6 +1,6 @@
 # Translation notes
 
-For every game: passages that are hard to carry over from Japanese (wordplay, names, dialect, culture references, shortened texts, lines left in Japanese) and how the English, German and French versions handle them.
+For every game: passages that are hard to carry over from Japanese (wordplay, names, dialect, culture references, shortened texts, lines left in Japanese) and how the English, German and French versions handle them. Spanish was added in December 2026; its solutions are not described here yet, except for Hanafuda Doujou.
 
 | Game | Notes |
 |---|---|
@@ -24,5 +24,6 @@ For every game: passages that are hard to carry over from Japanese (wordplay, na
 | Rockman: Battle & Fighters (Mega Man) | [rockman-battle-and-fighters.md](rockman-battle-and-fighters.md) |
 | Shougi no Tatsujin Color (Master of Syougi) | [shougi-no-tatsujin-color.md](shougi-no-tatsujin-color.md) |
 | SNK vs. Capcom: Card Fighters 2 Expand Edition | [card-fighters-2-expand-edition.md](card-fighters-2-expand-edition.md) |
+| Soreike!! Hanafuda Doujou | [hanafuda-doujou.md](hanafuda-doujou.md) |
 
 Found something that reads wrong? [Open a translation report](https://github.com/Napomex/ngpc-translation-patcher/issues/new?template=translation_error.yml) with a screenshot or photo.
