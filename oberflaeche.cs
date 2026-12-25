@@ -532,7 +532,12 @@ namespace NgpcPatcher
         {
             if (aktuell == null) return;
             Sprache l = Gewaehlt();
-            if (l == null) { Melden("This language is not available for this game.", Stil.Schlecht, false); return; }
+            if (l == null)
+            {
+                bool englisch = Codes[sprache.Index] == "EN" && aktuell.Spiel.Sprachen.Find(delegate (Sprache x) { return x.Code == "EN"; }) == null;
+                Melden(englisch ? "This game is already in English." : "This language is not available for this game.", Stil.Schlecht, false);
+                return;
+            }
             string endung = aktuell.Endung == ".zip" ? ".ngc" : aktuell.Endung;
             using (SaveFileDialog d = new SaveFileDialog())
             {

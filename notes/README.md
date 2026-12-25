@@ -1,6 +1,6 @@
 # Translation notes
 
-For every game: passages that are hard to carry over from Japanese (wordplay, names, dialect, culture references, shortened texts, lines left in Japanese) and how the English, German and French versions handle them. Spanish was added in December 2026; its solutions are not described here yet, except for Hanafuda Doujou.
+For each of the 21 Japan-only games: passages that are hard to carry over from Japanese (wordplay, names, dialect, culture references, shortened texts, lines left in Japanese) and how the English, German and French versions handle them. Spanish was added in December 2026; its solutions are not described here yet, except for Hanafuda Doujou.
 
 | Game | Notes |
 |---|---|

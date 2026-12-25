@@ -93,7 +93,7 @@ namespace NgpcPatcher
         }
     }
 
-    class Bereich { public int Quelle, Ziel, Laenge; }
+    class Bereich { public int Quelle, Ziel, Laenge; public byte[] Vorgabe = new byte[0]; }
 
     class Sprache
     {
@@ -149,7 +149,7 @@ namespace NgpcPatcher
                     for (int k = 0; k < nb; k++)
                     {
                         Bereich b = new Bereich();
-                        b.Quelle = r.ReadInt32(); b.Ziel = r.ReadInt32(); b.Laenge = r.ReadInt32();
+                        b.Quelle = r.ReadInt32(); b.Ziel = r.ReadInt32(); b.Laenge = r.ReadInt32(); b.Vorgabe = r.ReadBytes(r.ReadInt32());
                         g.Speicher.Add(b);
                     }
                     int ns = r.ReadByte();
@@ -229,13 +229,22 @@ namespace NgpcPatcher
                 if (g.QuellCrc == crc) { b.Spiel = g; b.Sauber = b.Roh; return b; }
             foreach (Spiel g in Katalog.Spiele)
             {
-                if (g.QuellGroesse != b.Roh.Length) continue;
-                byte[] leer = (byte[])b.Roh.Clone();
+                byte[] basis = b.Roh;
+                if (g.QuellGroesse > b.Roh.Length)
+                {
+                    // gekürzte Dumps (z. B. 512 KB statt 1 MB): mit 0xFF auf die No-Intro-Größe auffüllen
+                    basis = new byte[g.QuellGroesse];
+                    for (int i = b.Roh.Length; i < basis.Length; i++) basis[i] = 0xFF;
+                    Array.Copy(b.Roh, basis, b.Roh.Length);
+                    if (Crc.Von(basis) == g.QuellCrc) { b.Spiel = g; b.Sauber = basis; return b; }
+                }
+                else if (g.QuellGroesse != b.Roh.Length) continue;
+                byte[] leer = (byte[])basis.Clone();
                 foreach (Bereich r in g.Speicher)
-                    for (int i = 0; i < r.Laenge; i++) leer[r.Quelle + i] = 0xFF;
+                    for (int i = 0; i < r.Laenge; i++) leer[r.Quelle + i] = i < r.Vorgabe.Length ? r.Vorgabe[i] : (byte)0xFF;
                 if (Crc.Von(leer) == g.QuellCrc)
                 {
-                    b.Spiel = g; b.Sauber = leer; b.HatSpielstand = true;
+                    b.Spiel = g; b.Roh = basis; b.Sauber = leer; b.HatSpielstand = true;
                     return b;
                 }
             }

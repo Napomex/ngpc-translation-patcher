@@ -57,12 +57,11 @@ def main():
     zufall = random.Random(1)
     faelle = spiele = 0
     try:
-        for o in sorted(p for p in B.UE.iterdir() if (p / 'patches').is_dir()):
-            dateien = {b.stem.rsplit('_', 1)[1]: b for b in (o / 'patches').glob('*_??.bps')}
-            if not dateien:
-                continue
+        for o, dateien in B.gruppen():
             spiele += 1
-            q = int.from_bytes(dateien['en'].read_bytes()[-12:-8], 'little')
+            liste = B.sprachen(o, dateien)
+            erste = liste[0]
+            q = int.from_bytes(dateien[erste].read_bytes()[-12:-8], 'little')
             src, bereiche = roms[q], B.SPEICHER[q]
             sauber = t / 'sauber.ngc'
             sauber.write_bytes(src)
@@ -91,22 +90,24 @@ def main():
             if q in echt:
                 (t / 'echt.ngc').write_bytes(echt[q])
                 soll = bytearray(UP.bps_anwenden(src, dateien['de'].read_bytes()))
+                e = echt[q] + b'\xff' * max(0, len(src) - len(echt[q]))  # gekürzte Dumps auffüllen
                 for a, z, n in bereiche:
-                    soll[z:z + n] = echt[q][a:a + n]
+                    soll[z:z + n] = e[a:a + n]
                 c, m = lauf(t / 'echt.ngc', 'DE', 'behalten', t / 'aus.ngc')
-                pruef(c == 0 and 'spielstand=True' in m and (t / 'aus.ngc').read_bytes() == bytes(soll), '%s echter Spielstand: %s' % (o.name, m))
+                hat = any(e[a:a + n] != src[a:a + n] for a, z, n in bereiche)
+                pruef(c == 0 and ('spielstand=%s' % hat) in m and (t / 'aus.ngc').read_bytes() == bytes(soll), '%s echter Spielstand: %s' % (o.name, m))
                 print('   echter Spielstand ok:', o.name)
                 faelle += 1
             kaputt = bytearray(src)
             kaputt[0x1000] ^= 0xFF
             (t / 'kaputt.ngc').write_bytes(kaputt)
-            c, _ = lauf(t / 'kaputt.ngc', 'EN', 'leeren', t / 'nie.ngc')
+            c, _ = lauf(t / 'kaputt.ngc', erste.upper(), 'leeren', t / 'nie.ngc')
             pruef(c == 2 and not (t / 'nie.ngc').exists(), '%s veränderte ROM nicht abgelehnt' % o.name)
-            (t / 'fertig.ngc').write_bytes(UP.bps_anwenden(src, dateien['en'].read_bytes()))
+            (t / 'fertig.ngc').write_bytes(UP.bps_anwenden(src, dateien[erste].read_bytes()))
             c, m = lauf(t / 'fertig.ngc', 'DE', 'leeren', t / 'nie.ngc')
             pruef(c == 2 and 'already' in m, '%s schon übersetzt: %s' % (o.name, m))
             vorher = sauber.read_bytes()
-            c, _ = lauf(sauber, 'EN', 'leeren', sauber)
+            c, _ = lauf(sauber, erste.upper(), 'leeren', sauber)
             pruef(c == 1 and sauber.read_bytes() == vorher, '%s Original überschrieben' % o.name)
             faelle += 3
             print('ok ', o.name)

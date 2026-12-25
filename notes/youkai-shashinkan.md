@@ -4,6 +4,8 @@ Passages that are hard to carry over from Japanese, and how the English, German 
 
 In the game, the hero wants to become a pupil of the manga artist Mizuki Shigeru (creator of GeGeGe no Kitaro). Mizuki gives him an old camera called "Ungai" that can photograph yokai.
 
+The texts were revised by rbrnr in December 2026 and Spanish was added. These notes describe the earlier version, so some solutions in the game may differ.
+
 ## Names
 
 - **Title:** ようかいしゃしんかん is "Yokai Photo Studio" in English, "Yokai-Fotostudio" in German and "Studio photo yokai" in French. The logo adds "Mizuki Shigeru('s)".
